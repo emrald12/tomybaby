@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Private Space</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Manrope:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:'Manrope',sans-serif;
+background:#000;
+color:white;
+overflow:hidden;
+scroll-behavior:smooth;
+}
+
+#loader{
+position:fixed;
+inset:0;
+background:#000;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+z-index:9999;
+transition:opacity .8s ease;
+}
+
+#slideImage{
+width:260px;
+height:260px;
+object-fit:cover;
+border-radius:20px;
+margin-bottom:25px;
+}
+
+#counter{
+font-size:60px;
+font-weight:700;
+}
+
+#loadingText{
+opacity:.6;
+margin-top:8px;
+}
+
+#main{
+opacity:0;
+visibility:hidden;
+transition:opacity 1s ease;
+overflow-x:hidden;
+}
+
+.hero{
+height:70vh;
+background:url("images/photo_2026-02-14_19-49-22.jpg") center/cover no-repeat;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+position:relative;
+}
+
+.hero::after{
+content:"";
+position:absolute;
+inset:0;
+background:rgba(0,0,0,.6);
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+}
+
+.hero h1{
+font-family:'Great Vibes',cursive;
+font-size:80px;
+}
+
+.hero p{
+margin-top:15px;
+opacity:.85;
+}
+
+.password-section{
+display:flex;
+justify-content:center;
+padding:80px 20px;
+}
+
+.password-card{
+width:100%;
+max-width:420px;
+padding:40px;
+border-radius:20px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+text-align:center;
+}
+
+.password-card input{
+width:100%;
+padding:12px;
+margin-top:20px;
+border-radius:10px;
+border:none;
+outline:none;
+}
+
+.password-card button{
+margin-top:15px;
+padding:12px 30px;
+border:none;
+border-radius:999px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+}
+
+.error{
+color:#ff4d6d;
+margin-top:10px;
+font-size:14px;
+}
+
+.locked-section{
+display:none;
+padding:100px 20px;
+text-align:center;
+max-width:800px;
+margin:auto;
+}
+
+.locked-section h2{
+margin-bottom:20px;
+font-family:'Great Vibes',cursive;
+font-size:40px;
+}
+
+.time-box{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+margin-top:20px;
+}
+
+.time-item{
+background:rgba(255,255,255,.05);
+padding:20px;
+border-radius:12px;
+min-width:80px;
+}
+
+.yes-btn{
+margin-top:30px;
+padding:15px 40px;
+border-radius:999px;
+border:none;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+}
+
+.love-letter{
+display:none;
+padding:120px 20px;
+max-width:800px;
+margin:auto;
+text-align:center;
+line-height:1.8;
+font-size:18px;
+}
+
+.love-letter h2{
+font-family:'Great Vibes',cursive;
+font-size:50px;
+margin-bottom:30px;
+}
+
+.love-letter p{
+opacity:.9;
+}
+
+#celebration{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:9998;
+}
+</style>
+</head>
+<body>
+
+<div id="loader">
+<img id="slideImage" src="">
+<div id="counter">1</div>
+<div id="loadingText">loading...</div>
+</div>
+
+<div id="main">
+
+<section class="hero">
+<div class="hero-content">
+<h1>You & Me</h1>
+<p>Some things are only for us.</p>
+</div>
+</section>
+
+<section class="password-section">
+<div class="password-card">
+<h2>Private Space</h2>
+<p style="opacity:.7;margin-top:10px;">
+Enter password: hint, my special pet name for you
+</p>
+<input type="password" id="passwordInput" placeholder="Enter password">
+<button id="unlockBtn">Unlock</button>
+<div class="error" id="errorMsg"></div>
+</div>
+</section>
+
+<!-- REARRANGED SECTIONS -->
+
+<section class="locked-section" id="timeSection">
+<h2>Time Spent Together</h2>
+<div class="time-box">
+<div class="time-item"><span id="days">0</span><br>Days</div>
+<div class="time-item"><span id="hours">00</span><br>Hours</div>
+<div class="time-item"><span id="minutes">00</span><br>Minutes</div>
+<div class="time-item"><span id="seconds">00</span><br>Seconds</div>
+</div>
+</section>
+
+<section class="locked-section" id="sensesSection" style="display:none;">
+<h2>A Letter from Me to You in 5 Senses</h2>
+<div style="max-width:700px;margin:auto;line-height:1.9;font-size:19px;text-align:left;">
+<p><strong>Sight:</strong> Your eyes are my sunlight, the light that guides me through every dark moment.</p>
+<p><strong>Touch:</strong> Your hand fits perfectly in mine, like it was made to belong there.</p>
+<p><strong>Sound:</strong> Your laugh is my favorite song, a melody that lingers long after it's heard.</p>
+<p><strong>Taste:</strong> Every moment with you tastes like sweetness, like life itself has been flavored by you.</p>
+<p><strong>Smell:</strong> Your presence is comfort itself, a scent that whispers "home" to my heart.</p>
+</div>
+</section>
+
+<section class="locked-section" id="safeSection">
+<h2>You Are My Safe Place</h2>
+<p>With you I feel calm, understood, and complete.</p>
+</section>
+
+<section class="locked-section" id="universeSection" style="display:none;position:relative;">
+<h2>If I Could Speak to the Universe</h2>
+<div style="max-width:700px;margin:auto;line-height:1.9;font-size:19px;position:relative;z-index:2;">
+<p>
+If I could speak to the universe, I would tell it to bend time and space just for you and me.<br>
+I would ask the stars to always align our paths,<br>
+the galaxies to whisper our secrets,<br>
+and the cosmos itself to make every tomorrow brighter with your presence.<br>
+Across dimensions, through lifetimes, in every possible reality —<br>
+I would always choose you, my love, my heart, my home.
+</p>
+</div>
+<div style="position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,0.05),transparent 70%),url('images/star-overlay.png');background-size:cover;pointer-events:none;"></div>
+</section>
+
+<section class="locked-section" id="cosmicSection">
+<h2>If The World Restarted Tomorrow</h2>
+<p style="max-width:700px;margin:auto;line-height:1.9;font-size:19px;">
+If the world restarted tomorrow and we forgot everything,
+I would still find you.
+Not because I remember your face,
+but because my soul would recognize its home.
+Out of chaos, out of noise, out of billions —
+I would still choose you.
+And if fate tried to separate us,
+I would fight through time itself just to hear you laugh again.
+You are not just someone I love.
+You are the reason love makes sense to me.
+</p>
+</section>
+
+<section class="locked-section" id="finalSection">
+<h2>Will You Keep Choosing Me?</h2>
+<button class="yes-btn" id="yesBtn">Yes, Always.</button>
+</section>
+
+<section class="love-letter" id="letterSection">
+<h2>To My Love</h2>
+<p>
+From the moment you walked into my life, everything changed.
+You became my peace, my happiness, my calm in chaos.
+Every smile you give me feels like a blessing.
+Every moment with you feels like home.
+I do not just love you for who you are —
+I love you for how you make me feel,
+for the way you understand me without words,
+for the way you choose me every day.
+And I promise, I will keep choosing you too.
+Always.
+</p>
+</section>
+
+</div>
+
+<canvas id="celebration"></canvas>
+
+<audio id="song" loop preload="auto">
+<source src="music/banners-perfectly-broken-ceenaijacom_hRX0JCFw.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* MUSIC FIX */
+const song=document.getElementById("song");
+song.volume=0.8;
+
+/* SLIDESHOW */
+let images=[
+"images/photo_2026-02-14_19-49-08.jpg",
+"images/photo_2026-02-14_19-49-10.jpg",
+"images/photo_2026-02-14_19-49-12.jpg",
+"images/photo_2026-02-14_19-49-15.jpg",
+"images/photo_2026-02-14_19-49-18.jpg",
+"images/photo_2026-02-14_19-49-22.jpg",
+"images/photo_2026-02-14_19-49-24.jpg",
+"images/photo_2026-02-14_19-49-29.jpg",
+"images/photo_2026-02-14_19-49-33.jpg",
+"images/photo_2026-02-14_19-49-37.jpg",
+"images/photo_2026-02-14_19-49-40.jpg",
+"images/photo_2026-02-14_19-49-42.jpg",
+"images/photo_2026-02-14_19-49-47.jpg",
+"images/photo_2026-02-14_19-49-51.jpg",
+"images/photo_2026-02-14_19-49-53.jpg",
+"images/photo_2026-02-14_19-49-56.jpg",
+"images/photo_2026-02-14_19-49-59.jpg",
+"images/photo_2026-02-14_19-50-02.jpg"
+];
+
+images.sort(()=>Math.random()-0.5);
+
+let slideIndex=0;
+const slideImage=document.getElementById("slideImage");
+slideImage.src=images[0];
+
+setInterval(()=>{
+slideIndex=(slideIndex+1)%images.length;
+slideImage.src=images[slideIndex];
+},1200);
+
+/* LOADER */
+let count=1;
+const counter=document.getElementById("counter");
+const loader=document.getElementById("loader");
+const main=document.getElementById("main");
+const loadingText=document.getElementById("loadingText");
+
+const interval=setInterval(()=>{
+count++;
+counter.textContent=count;
+if(count>=500){
+clearInterval(interval);
+loadingText.textContent="tap anywhere";
+document.addEventListener("click",openSite,{once:true});
+}
+},35);
+
+document.addEventListener("click", function openSite() {
+    loader.style.opacity = 0;
+    setTimeout(() => {
+        loader.style.display = "none";
+        main.style.visibility = "visible";
+        main.style.opacity = 1;
+        document.body.style.overflow = "auto";
+        
+        // Music fix: play immediately on user click
+        song.muted = false;
+        song.play().then(() => {
+            console.log("Music started");
+        }).catch((err) => {
+            console.log("Music could not play:", err);
+        });
+
+    }, 800);
+}, { once: true });
+
+/* PASSWORD */
+const PASSWORD="baby";
+const unlockBtn=document.getElementById("unlockBtn");
+const passwordInput=document.getElementById("passwordInput");
+const errorMsg=document.getElementById("errorMsg");
+
+unlockBtn.addEventListener("click",()=>{
+if(passwordInput.value.toLowerCase()===PASSWORD){
+
+errorMsg.textContent="";
+passwordInput.disabled=true;
+unlockBtn.disabled=true;
+
+document.getElementById("timeSection").style.display="block";
+
+// scroll to time section instead of bottom
+document.getElementById("timeSection").scrollIntoView({behavior:"smooth"});
+
+setTimeout(()=>{
+document.getElementById("sensesSection").style.display="block";
+},600);
+
+setTimeout(()=>{
+document.getElementById("safeSection").style.display="block";
+},1200);
+
+setTimeout(()=>{
+document.getElementById("universeSection").style.display="block";
+},1800);
+
+setTimeout(()=>{
+document.getElementById("cosmicSection").style.display="block";
+},2400);
+
+setTimeout(()=>{
+document.getElementById("finalSection").style.display="block";
+},3000);
+
+setTimeout(()=>{
+document.getElementById("letterSection").style.display="block";
+},3600);
+
+startCounter();
+
+}else{
+errorMsg.textContent="Wrong password.";
+}
+});
+
+/* TIME COUNTER */
+function startCounter(){
+const startDate=new Date("2026-01-09T08:30:00");
+setInterval(()=>{
+const now=new Date();
+let diff=now-startDate;
+if(diff<0) diff=0;
+
+const days=Math.floor(diff/(1000*60*60*24));
+diff-=days*(1000*60*60*24);
+const hours=Math.floor(diff/(1000*60*60));
+diff-=hours*(1000*60*60);
+const minutes=Math.floor(diff/(1000*60));
+diff-=minutes*(1000*60);
+const seconds=Math.floor(diff/1000);
+
+document.getElementById("days").textContent=days;
+document.getElementById("hours").textContent=String(hours).padStart(2,"0");
+document.getElementById("minutes").textContent=String(minutes).padStart(2,"0");
+document.getElementById("seconds").textContent=String(seconds).padStart(2,"0");
+
+},1000);
+}
+
+/* CELEBRATION */
+const canvas=document.getElementById("celebration");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+function celebrate(){
+for(let i=0;i<100;i++){
+ctx.fillStyle="#ff4d6d";
+ctx.beginPath();
+ctx.arc(Math.random()*canvas.width,Math.random()*canvas.height,5,0,Math.PI*2);
+ctx.fill();
+}
+setTimeout(()=>ctx.clearRect(0,0,canvas.width,canvas.height),900);
+}
+
+document.getElementById("yesBtn").addEventListener("click",celebrate);
+
+</script>
+
+</body>
+</html>
